@@ -1,0 +1,10 @@
+{
+  "id": "summit-mono",
+  "name": "Monolith",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "author": "Hunter Bastian",
+  "authorUrl": "",
+  "description": "A minimal ambient outpost Obsidian theme with crisp contrast and code-first readability.",
+  "isDesktopOnly": false
+}

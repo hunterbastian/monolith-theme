@@ -1,0 +1,313 @@
+/*
+  Summit Mono - Minimal Outpost
+  Monospace-first with ambient atmosphere, reduced visual weight
+*/
+
+/* Typography */
+body {
+  --font-text: "JetBrains Mono", "IBM Plex Mono", "SF Mono", "Cascadia Mono", "Fira Code", Menlo, Consolas, monospace;
+  --font-interface: "JetBrains Mono", "IBM Plex Mono", "SF Mono", "Cascadia Mono", "Fira Code", Menlo, Consolas, monospace;
+  --font-monospace: "JetBrains Mono", "IBM Plex Mono", "SF Mono", "Cascadia Mono", "Fira Code", Menlo, Consolas, monospace;
+
+  --line-height-normal: 1.56;
+  --line-height-tight: 1.34;
+  --radius-s: 7px;
+  --radius-m: 11px;
+  --radius-l: 15px;
+
+  --ambient-cyan: #54d4ff;
+  --ambient-gold: #e9bf89;
+
+  --outpost-grid: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 30px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 30px
+    );
+}
+
+.theme-light {
+  --background-primary: #f5f7f8;
+  --background-secondary: #edf2f1;
+  --background-secondary-alt: #e0e9e7;
+  --background-modifier-border: #ced9d6;
+  --background-modifier-form-field: #ffffff;
+  --background-modifier-hover: rgba(20, 76, 78, 0.08);
+
+  --text-normal: #1c272a;
+  --text-muted: #526063;
+  --text-faint: #768489;
+  --text-accent: #0e6d76;
+  --text-accent-hover: #0c5a62;
+  --interactive-accent: #0f8798;
+  --interactive-accent-hover: #0e7482;
+
+  --code-normal: #153b3f;
+  --code-background: #edf5f3;
+  --blockquote-color: #2e5960;
+  --link-color: #205f83;
+  --link-color-hover: #14506a;
+}
+
+.theme-dark {
+  --background-primary: #0e1519;
+  --background-secondary: #131d23;
+  --background-secondary-alt: #18242d;
+  --background-modifier-border: #23313a;
+  --background-modifier-form-field: #101a20;
+  --background-modifier-hover: rgba(84, 212, 255, 0.1);
+
+  --text-normal: #d6e8ef;
+  --text-muted: #95a6af;
+  --text-faint: #70838c;
+  --text-accent: #62d8f7;
+  --text-accent-hover: #8de6ff;
+  --interactive-accent: #54d4ff;
+  --interactive-accent-hover: #6de0ff;
+
+  --code-normal: #b9e7f7;
+  --code-background: #111d24;
+  --blockquote-color: #8eb2bf;
+  --link-color: #7fd0ec;
+  --link-color-hover: #a9e4ff;
+}
+
+.theme-light,
+.theme-dark {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(84, 212, 255, 0.08), transparent 42%),
+    radial-gradient(circle at 80% 2%, rgba(233, 191, 137, 0.05), transparent 38%),
+    color-mix(in srgb, var(--background-primary) 94%, #000000 6%);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--interactive-accent) 30%, transparent);
+  color: #ffffff;
+}
+
+/* Minimal chrome */
+.workspace-tab-header-container,
+.workspace-ribbon {
+  border-color: color-mix(in srgb, var(--background-modifier-border) 82%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--background-secondary) 82%, transparent), transparent),
+    var(--outpost-grid);
+}
+
+.workspace-tab-header,
+.workspace-tab-header-inner,
+.clickable-icon {
+  border-radius: var(--radius-s);
+}
+
+.workspace-tab-header {
+  border-bottom: 1px solid color-mix(in srgb, var(--background-modifier-border) 78%, transparent);
+}
+
+.workspace-tab-header-inner {
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 78%, transparent);
+  background: color-mix(in srgb, var(--background-secondary-alt) 78%, var(--background-secondary) 22%);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner {
+  background: color-mix(in srgb, var(--background-primary) 78%, var(--background-secondary-alt) 22%);
+  border-color: color-mix(in srgb, var(--interactive-accent) 40%, var(--background-modifier-border));
+}
+
+.workspace-leaf {
+  background: var(--background-primary);
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 72%, transparent);
+}
+
+.workspace-leaf-content {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--background-primary) 92%, transparent), transparent),
+    var(--outpost-grid);
+}
+
+.workspace-ribbon .side-dock-ribbon-tab {
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 72%, transparent);
+  border-right: 0;
+  background: color-mix(in srgb, var(--background-secondary) 70%, transparent);
+}
+
+.workspace-ribbon {
+  border-top: 0;
+}
+
+/* Editor */
+.markdown-source-view.mod-cm6 .cm-scroller {
+  line-height: var(--line-height-normal);
+}
+
+.cm-editor .cm-content {
+  caret-color: var(--interactive-accent);
+}
+
+.cm-line,
+.markdown-preview-view p,
+.markdown-preview-view li {
+  letter-spacing: 0.005em;
+}
+
+.cm-header,
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-preview-view h3 {
+  letter-spacing: 0.01em;
+  font-weight: 650;
+}
+
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-preview-view h3 {
+  text-transform: uppercase;
+}
+
+.markdown-preview-view h1 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.35em;
+}
+
+.markdown-preview-view blockquote {
+  border-left: 2px solid color-mix(in srgb, var(--interactive-accent) 45%, transparent);
+  padding-left: 1em;
+  color: var(--blockquote-color);
+  background: color-mix(in srgb, var(--interactive-accent) 8%, transparent);
+}
+
+/* Task checkboxes */
+input[type="checkbox"] {
+  border-radius: 4px;
+}
+
+.markdown-preview-view .task-list-item-checkbox:checked::before {
+  color: var(--interactive-accent);
+}
+
+/* Code */
+code,
+.cm-inline-code {
+  background-color: var(--code-background);
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 70%, transparent);
+  padding: 0.08em 0.32em;
+  color: var(--code-normal);
+  font-family: var(--font-monospace);
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--code-background) 92%, var(--background-primary) 8%);
+}
+
+.markdown-rendered pre code {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.cm-s-obsidian span.cm-comment,
+.markdown-rendered .token.comment {
+  font-style: italic;
+  opacity: 0.86;
+}
+
+.cm-s-obsidian span.cm-keyword,
+.markdown-rendered .token.keyword {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+.cm-s-obsidian span.cm-string,
+.markdown-rendered .token.string {
+  color: color-mix(in srgb, var(--text-accent) 68%, var(--link-color) 32%);
+}
+
+/* Tables and callouts */
+.table-wrapper {
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+  overflow: hidden;
+}
+
+.markdown-preview-view table,
+.markdown-source-view.mod-cm6 .cm-table-widget .table {
+  border: 0;
+}
+
+.callout {
+  border-radius: var(--radius-m);
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 74%, transparent);
+  background: color-mix(in srgb, var(--background-secondary) 88%, transparent);
+}
+
+.callout .callout-title-inner,
+.callout-title {
+  font-family: var(--font-text);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--text-accent);
+}
+
+/* Inputs */
+.search-input,
+input,
+textarea {
+  border-color: var(--background-modifier-border);
+  border-radius: 9px;
+  background: linear-gradient(180deg, var(--background-modifier-form-field), var(--background-primary));
+  box-shadow: none;
+}
+
+.markdown-preview-view hr,
+.markdown-rendered hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--interactive-accent) 45%, transparent),
+    transparent
+  );
+}
+
+.mod-root .workspace-leaf-content[data-type="markdown"] .cm-activeLine {
+  background: color-mix(in srgb, var(--interactive-accent) 10%, transparent);
+}
+
+/* scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-faint) 20%, transparent);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--background-secondary) 85%, transparent);
+}
+
+/* Links */
+a,
+a:visited {
+  color: var(--link-color);
+}
+
+a:hover {
+  color: var(--link-color-hover);
+}
